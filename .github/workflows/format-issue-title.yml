@@ -1,0 +1,31 @@
+name: Format issue title
+
+on:
+  workflow_call:
+
+permissions:
+  issues: write
+
+jobs:
+  format-title:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Format issue title
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        shell: bash
+        run: |
+          CURRENT_TITLE=$(gh issue view "$ISSUE_NUMBER" \
+            --json title --jq '.title')
+
+          CLEAN_TITLE=$(printf '%s' "$CURRENT_TITLE" \
+            | sed -E 's/^(BOB-[0-9]+[[:space:]]*:[[:space:]]*)+//')
+
+          NEW_TITLE="BOB-${ISSUE_NUMBER} ${CLEAN_TITLE}"
+
+          if [[ "$CURRENT_TITLE" != "$NEW_TITLE" ]]; then
+            gh issue edit "$ISSUE_NUMBER" --title "$NEW_TITLE"
+          fi
