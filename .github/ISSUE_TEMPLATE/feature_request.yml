@@ -1,0 +1,23 @@
+name: Feature Request
+description: Request a new feature or improvement.
+type: Feature
+
+body:
+  - type: textarea
+    id: background
+    attributes:
+      label: Background
+      description: Describe the context and purpose of the feature.
+    validations:
+      required: true
+
+  - type: textarea
+    id: requirements
+    attributes:
+      label: Requirements
+      description: Describe the requirements for this feature.
+      placeholder: |
+        - Requirement 1
+        - Requirement 2
+    validations:
+      required: true
