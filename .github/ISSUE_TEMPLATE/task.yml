@@ -1,0 +1,19 @@
+name: Task
+description: Maak een technische of algemene taak aan
+title: "[TASK] "
+
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Omschrijving
+    validations:
+      required: true
+
+  - type: textarea
+    id: tasks
+    attributes:
+      label: Taken
+      placeholder: |
+        - [ ] Taak 1
+        - [ ] Taak 2
